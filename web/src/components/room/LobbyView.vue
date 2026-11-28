@@ -10,7 +10,7 @@
 		<div class="lobby-head">
 			<div>
 				<h1 class="lobby-title">The Lobby</h1>
-				<p class="muted">
+				<p class="muted lobby-sub on-rule">
 					<template v-if="me?.isHost">Add some prompts, tweak the settings, then pick a prompt to start.</template>
 					<template v-else>Throw some prompts in while {{ hostName }} gets things ready.</template>
 				</p>
@@ -74,6 +74,11 @@ const hostName = computed(() => view.value.players.find((p) => p.isHost)?.name |
 .lobby-title {
 	font-size: 2.6rem;
 	margin: 0;
+}
+
+/* puts the subtitle's baseline on a ruling line (see .on-rule) */
+.lobby-sub {
+	margin-top: 13px;
 }
 
 .grid {

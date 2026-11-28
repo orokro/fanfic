@@ -11,7 +11,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { io as connect } from 'socket.io-client';
-import { startServer } from '../server/index.js';
+import { startServer } from '../server/app.js';
 import { C2S, S2C } from '../shared/protocol.js';
 
 let app;

@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { io as connect } from 'socket.io-client';
-import { startServer } from '../server/index.js';
+import { startServer } from '../server/app.js';
 import { C2S, S2C } from '../shared/protocol.js';
 
 /**

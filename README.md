@@ -86,7 +86,8 @@ Dev tools:
 
 ```
 server/
-  index.js            Express + Socket.IO + static files; startServer() for tests
+  index.js            entry point (pm2 / npm start): starts the server
+  app.js              Express + Socket.IO + static files; startServer() (tests use it directly)
   config.js           .env settings
   db.js               SQLite: room snapshots + finished stories (migrations via user_version)
   sockets.js          SocketHub: roles, per-socket views, coalesced broadcasts

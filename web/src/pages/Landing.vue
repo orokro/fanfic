@@ -11,7 +11,7 @@
 			Pass the plot.<br>
 			<span class="title-sub">Only peek at <u>one line</u>.</span>
 		</h1>
-		<p class="lead">{{ BRAND.tagline }} Your audience watches the whole story unfold on stream while you write blind.</p>
+		<p class="lead on-rule">{{ BRAND.tagline }} Your audience watches the whole story unfold on stream while you write blind.</p>
 	</section>
 
 	<section class="cards">
@@ -180,6 +180,8 @@ async function join() {
 }
 
 .lead {
+	position: relative;
+	top: -3px; /* baseline onto a ruling line (see .on-rule) */
 	font-size: 1.2rem;
 	color: var(--ink-soft);
 	max-width: 620px;
