@@ -20,7 +20,7 @@
 			<p class="muted">You'll be the host. You pick the prompts and run the game.</p>
 			<label class="field">
 				<span>Your display name</span>
-				<input v-model.trim="hostName" class="input" maxlength="24" placeholder="e.g. Greg" autocomplete="nickname" required>
+				<input v-model.trim="hostName" class="input" maxlength="24" placeholder="e.g. CoolStreamer" autocomplete="nickname" required>
 			</label>
 			<button class="btn primary big" :disabled="busy || !hostName">
 				{{ busy === 'create' ? 'Making a room…' : 'Make a room' }}
@@ -40,7 +40,7 @@
 			</label>
 			<label class="field">
 				<span>Your display name</span>
-				<input v-model.trim="joinName" class="input" maxlength="24" placeholder="e.g. Alice" autocomplete="nickname" required>
+				<input v-model.trim="joinName" class="input" maxlength="24" placeholder="e.g. CoolStreamer" autocomplete="nickname" required>
 			</label>
 			<button class="btn blue big" :disabled="busy || code.length !== 5 || !password || !joinName">
 				{{ busy === 'join' ? 'Checking…' : 'Join' }}

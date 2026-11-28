@@ -14,7 +14,7 @@
 		</label>
 		<label class="field">
 			<span>Your display name</span>
-			<input v-model.trim="name" class="input" maxlength="24" placeholder="e.g. Alice" autocomplete="nickname" required>
+			<input v-model.trim="name" class="input" maxlength="24" placeholder="e.g. CoolStreamer" autocomplete="nickname" required>
 		</label>
 		<button class="btn blue big" :disabled="busy || !password || !name">{{ busy ? 'Joining…' : 'Join the story' }}</button>
 		<p v-if="error" class="error">{{ error }}</p>
