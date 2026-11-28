@@ -12,6 +12,7 @@
 		"dev:server": "node --disable-warning=ExperimentalWarning --watch server/index.js",
 		"dev:web": "vite",
 		"build": "vite build && node scripts/build-plugin.js",
+		"build:plugin": "node scripts/build-plugin.js",
 		"start": "node --disable-warning=ExperimentalWarning server/index.js",
 		"test": "node --disable-warning=ExperimentalWarning --test \"tests/**/*.test.js\"",
 		"deploy": "npm ci && npm run build && pm2 reload ecosystem.config.cjs --update-env",

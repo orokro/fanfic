@@ -76,6 +76,7 @@ npm test             # scheduler, voting, room engine, and end-to-end socket tes
 
 Dev tools:
 
+- `npm run build:plugin` builds just the plugin zip into `dist/downloads/`. In dev, the landing page's download link serves it from there (and says so if it isn't built yet).
 - `node scripts/fake-plugin.js CODE PASSWORD [channel] [playerName] [url]` pretends to be a Chat-Toys plugin. It links a chat to a room, posts two chat prompts, and casts random votes in every vote, so you can play Chat Toys mode without Chat-Toys.
 - `node scripts/plugin-harness.js` runs the **built** plugin (`plugin-dist/`) in a normal browser with a stand-in Chat-Toys SDK. It has buttons for `!sentence`, `!prompt` and plain chat, and shows a log of what the plugin posts to chat. Open `http://localhost:3072/?code=ABCDE&pw=PASSWORD&server=http://localhost:3070`.
 

@@ -9,6 +9,7 @@
 
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,6 +29,23 @@ function pageRoutes() {
 		configureServer(server) {
 			server.middlewares.use((req, res, next) => {
 				const url = req.url || '';
+
+				// the plugin zip lives in dist/downloads (npm run build:plugin);
+				// serve it, or say plainly that it isn't built - never the SPA page
+				if (url.startsWith('/downloads/')) {
+					const file = path.join(ROOT, 'dist/downloads', path.basename(url.split('?')[0]));
+					if (fs.existsSync(file)) {
+						res.setHeader('Content-Type', 'application/zip');
+						fs.createReadStream(file).pipe(res);
+					}
+					else {
+						res.statusCode = 404;
+						res.setHeader('Content-Type', 'text/plain');
+						res.end('The plugin zip hasn\'t been built yet. Run "npm run build:plugin", then download again.');
+					}
+					return;
+				}
+
 				if (/^\/w\/[^.]*$/.test(url.split('?')[0]))
 					req.url = '/widget.html';
 				else if (/^\/(r|s)\/[^.]*$/.test(url.split('?')[0]))

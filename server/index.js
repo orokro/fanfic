@@ -179,6 +179,14 @@ function mountStatic(app, cfg) {
 	app.use('/assets', express.static(path.join(cfg.distDir, 'assets'), { immutable: true, maxAge: '1y' }));
 	app.use(express.static(cfg.distDir, { index: false, maxAge: '1h' }));
 
+	// A missing file (anything with an extension, e.g. the plugin zip before
+	// it's been built) is a real 404. Falling back to index.html here would
+	// hand people the home page saved as "fanfic-chattoys.zip".
+	app.get(/\.[A-Za-z0-9]{1,8}$/, (req, res) => {
+		const hint = req.path.startsWith('/downloads/') ? ' The plugin zip hasn\'t been built yet: run "npm run build".' : '';
+		res.status(404).type('text').send(`Not found: ${req.path}.${hint}`);
+	});
+
 	app.get(/^\/w\/.*/, (req, res) => res.sendFile(widgetFile));
 	app.get(/^\/(?!api\/|socket\.io\/).*/, (req, res) => res.sendFile(indexFile));
 }
