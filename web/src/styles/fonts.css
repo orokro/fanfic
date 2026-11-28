@@ -1,0 +1,13 @@
+/*
+	fonts.css
+	---------
+
+	Self-hosted Fredoka (display) + Nunito (body), every subset. The browser
+	only downloads the subsets a page actually uses.
+*/
+
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/fredoka/700.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/800.css';

@@ -1,0 +1,14 @@
+/*
+	widget-page.css
+	---------------
+
+	Undo the website's notebook page background for the OBS widget page:
+	the browser source must be transparent outside the panel.
+*/
+
+html, body {
+	background: transparent !important;
+	background-image: none !important;
+	min-height: 0;
+	overflow: hidden;
+}

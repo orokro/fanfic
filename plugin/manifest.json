@@ -1,0 +1,86 @@
+{
+	"manifestVersion": 1,
+	"id": "business.reallyserious.fanfic",
+	"slug": "fanfic",
+	"version": "1.0.0",
+	"apiVersion": 3,
+	"minAppVersion": "0.6.0",
+	"name": "Fanfic Collab",
+	"class": "game",
+	"author": { "name": "Greg Miller", "url": "https://github.com/Orokro" },
+	"license": "MIT",
+	"homepage": "https://fanfic.reallyserious.business",
+	"description": "Link your chat to a Fanfic Collab room: chat votes on story lines and suggests prompts.",
+	"longDescription": "## Fanfic Collab ✏️\n\nA multi-streamer fan fiction game, played on **fanfic.reallyserious.business**. Streamers write a story one line at a time; this plugin links your chat to the room.\n\n**In Chat Toys mode** every streamer writes a candidate line, then chat votes for the one that goes into the story:\n- `!sentence B` (or just `B`, if the room allows bare-letter votes; casing doesn't matter)\n- A viewer can change their vote; the latest one counts.\n\n**In the lobby** chat can suggest prompts with `!prompt your idea`.\n\n**Setup:** create a room on the website, then paste the room code and password into this plugin's settings. Add the **Story + Voting** widget to OBS (and the **Prompt Board** if you like).\n\nUnofficial: not in the Chat-Toys shop.",
+	"tags": ["games", "chat", "voting", "story"],
+	"themeColor": "#ff5d73",
+	"icon": "icon.png",
+	"permissions": ["commands:hook", "chat:read", "chat:send", "net:connect"],
+	"network": ["fanfic.reallyserious.business"],
+	"commands": [
+		{
+			"key": "sentence",
+			"default": "sentence",
+			"description": "Vote for the next line of the story",
+			"userDesc": "Vote for a story line: !sentence B",
+			"params": [{ "name": "choice", "type": "string", "optional": false }],
+			"cost": 0,
+			"coolDown": 0
+		},
+		{
+			"key": "prompt",
+			"default": "prompt",
+			"description": "Suggest a story prompt",
+			"userDesc": "Suggest a story prompt!",
+			"params": [{ "name": "text", "type": "string", "optional": false }],
+			"cost": 0,
+			"coolDown": 20
+		}
+	],
+	"settings": [
+		{ "key": "roomCode", "type": "string", "label": "Room code", "default": "", "desc": "The 5-letter code from the room page on fanfic.reallyserious.business." },
+		{ "key": "roomPassword", "type": "string", "label": "Room password", "default": "", "desc": "Shown under the code on the room page (e.g. taco-otter-42)." },
+		{ "key": "channelName", "type": "string", "label": "Your channel name", "default": "", "desc": "Shown in the room as \"<name>'s chat\"." },
+		{ "key": "playerName", "type": "string", "label": "Your name in the room", "default": "", "desc": "Optional. Your display name as a writer, so the widget can star your lines." },
+		{ "key": "allowPrompts", "type": "boolean", "label": "Let chat suggest prompts (!prompt)", "default": true },
+		{ "key": "announceInChat", "type": "boolean", "label": "Post game updates in chat", "default": true },
+		{ "key": "widgetTheme", "type": "options", "label": "Widget theme", "default": "notebook",
+			"options": [
+				{ "value": "notebook", "name": "Notebook" },
+				{ "value": "parchment", "name": "Parchment" },
+				{ "value": "neon", "name": "Neon (dark)" },
+				{ "value": "comic", "name": "Comic" }
+			] },
+		{ "key": "widgetScale", "type": "float", "label": "Widget size", "default": 1, "min": 0.5, "max": 2, "step": 0.1 },
+		{ "key": "widgetLines", "type": "number", "label": "Lines shown on the widget (0 = all)", "default": 0, "min": 0, "max": 20, "step": 1 },
+		{ "key": "widgetSolid", "type": "boolean", "label": "Solid widget background", "default": false },
+		{ "key": "showScores", "type": "boolean", "label": "Show the scoreboard at the end", "default": true },
+		{ "key": "serverUrl", "type": "string", "label": "Server (advanced)", "default": "https://fanfic.reallyserious.business" }
+	],
+	"actions": [
+		{ "key": "reconnect", "label": "Reconnect", "icon": "sync", "desc": "Re-link to the room (after changing the code or password, or if it dropped)." }
+	],
+	"headless": { "entry": "src/headless.html" },
+	"widgets": [
+		{
+			"key": "storyBox",
+			"slug": "storyWidget",
+			"name": "Story + Voting",
+			"entry": "src/story.html",
+			"description": "The whole story as it's written, the chat vote, and the final scoreboard.",
+			"defaultBox": { "x": 40, "y": 40, "width": 620, "height": 640 },
+			"allowResize": true,
+			"lockAspectRatio": false
+		},
+		{
+			"key": "promptBox",
+			"slug": "promptsWidget",
+			"name": "Prompt Board",
+			"entry": "src/prompts.html",
+			"description": "Prompts chat suggests with !prompt, as sticky notes.",
+			"defaultBox": { "x": 700, "y": 40, "width": 520, "height": 380 },
+			"allowResize": true,
+			"lockAspectRatio": false
+		}
+	]
+}
