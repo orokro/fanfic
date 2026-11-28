@@ -6,9 +6,9 @@
 	the raw room: every socket gets a view built here for its role.
 
 	  player  The game's secret lives here. During a Web-mode story a player
-	          only ever receives the text handed to them (the prompt on turn 1,
-	          otherwise the previous line) and only while it's their turn.
-	          Earlier lines never reach their browser until the reveal.
+	          only ever receives the prompt (public anyway) and the one line
+	          handed to them, only while it's their turn. Earlier lines never
+	          reach their browser until the reveal.
 	  widget  Everything: the whole story, live typing, votes, scores.
 	  plugin  The widget view plus this chat's own link status.
 
@@ -214,9 +214,12 @@ function storyForPlayer(room, me) {
 
 	const out = storyBase(story);
 
+	// the prompt isn't secret (everyone saw it in the lobby); players keep
+	// it on screen the whole story as context
+	out.prompt = story.prompt;
+
 	// the reveal: everything
 	if (room.st.phase === PHASE.REVEAL || story.status !== 'active') {
-		out.prompt = story.prompt;
 		out.lines = story.lines;
 		out.scores = scoreboard(room, story);
 		return out;

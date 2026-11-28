@@ -21,6 +21,8 @@
 		<div v-if="story.paused" class="paused-banner">⏸ The host paused the game</div>
 		<div v-if="ct.isFinal && ct.phase === 'write'" class="final-banner pop-in">🏁 Last line: bring it home!</div>
 
+		<PromptBanner v-if="story.prompt && !ct.lastLine.isPrompt" :prompt="story.prompt" />
+
 		<div class="note-card" :key="`note-${ct.turn}`">
 			<span class="note-label">{{ ct.lastLine.isPrompt ? '📜 The story begins with this prompt…' : '📨 The last line chat picked…' }}</span>
 			<p class="note-text">{{ ct.lastLine.text }}</p>
@@ -94,6 +96,7 @@ import Countdown from '../shared/Countdown.vue';
 import VoteBoard from '../shared/VoteBoard.vue';
 import Scoreboard from '../shared/Scoreboard.vue';
 import HostControls from './HostControls.vue';
+import PromptBanner from './PromptBanner.vue';
 
 const PHASE_LABEL = { write: '✍️ Writing', vote: '🗳️ Chat votes', reveal: '🎉 Reveal' };
 
@@ -221,7 +224,7 @@ watch(() => ct.value.phase, (phase) => {
 .note-card {
 	background: var(--sticky);
 	border: var(--border);
-	border-radius: 6px 6px 22px 6px;
+	border-radius: 14px;
 	box-shadow: var(--shadow);
 	padding: 1rem 1.3rem 1.2rem;
 	transform: rotate(-0.8deg);

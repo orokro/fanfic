@@ -35,6 +35,9 @@
 
 		<div v-if="story.paused" class="paused-banner">⏸ The host paused the game</div>
 
+		<!-- the prompt stays up the whole story (except when the note itself is the prompt) -->
+		<PromptBanner v-if="story.prompt && !(isMyTurn && story.handoff?.kind === 'prompt')" :prompt="story.prompt" />
+
 		<!-- ======== MY TURN ======== -->
 		<section v-if="isMyTurn" :key="`turn-${web.turnsDone}`" class="my-turn">
 			<div v-if="web.currentIsFinal" class="final-banner pop-in">🏁 Final line: wrap it up!</div>
@@ -42,7 +45,6 @@
 			<div class="note-card">
 				<span class="note-label">{{ story.handoff?.kind === 'prompt' ? '📜 The story begins with this prompt…' : '📨 The line before yours was…' }}</span>
 				<p class="note-text">{{ story.handoff?.text }}</p>
-				<span class="fold" />
 			</div>
 
 			<form class="write" @submit.prevent="submit">
@@ -101,6 +103,7 @@ import { chimeNext, chimeTurn, swish } from '../../lib/sound.js';
 import Avatar from '../shared/Avatar.vue';
 import Countdown from '../shared/Countdown.vue';
 import HostControls from './HostControls.vue';
+import PromptBanner from './PromptBanner.vue';
 
 const QUIPS = [
 	'Plotting something devious, probably.',
@@ -305,7 +308,7 @@ onMounted(() => {
 	position: relative;
 	background: var(--sticky);
 	border: var(--border);
-	border-radius: 6px 6px 26px 6px;
+	border-radius: 14px;
 	box-shadow: var(--shadow);
 	padding: 1.3rem 1.5rem 1.6rem;
 	transform: rotate(-1deg);
@@ -328,17 +331,6 @@ onMounted(() => {
 	overflow-wrap: anywhere;
 }
 
-.fold {
-	position: absolute;
-	right: -3px;
-	bottom: -3px;
-	width: 34px;
-	height: 34px;
-	background: linear-gradient(135deg, #f0dd7a 50%, transparent 50%);
-	border-top: 3px solid var(--ink);
-	border-left: 3px solid var(--ink);
-	border-radius: 0 0 22px 0;
-}
 
 .write {
 	margin-top: 2rem;

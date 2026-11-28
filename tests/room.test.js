@@ -227,7 +227,7 @@ test('the secret: players only ever see the line handed to them', () => {
 			else
 				assert.equal(v.story.handoff, undefined);
 			assert.equal(v.story.lines, undefined);
-			assert.equal(v.story.prompt, undefined);
+			assert.equal(v.story.prompt.text, 'A wizard loses their hat'); // public, shown as context
 
 			// no earlier line may appear anywhere in a player's view
 			for (const old of written.slice(0, id === cur ? -1 : undefined))
